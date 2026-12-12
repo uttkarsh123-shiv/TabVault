@@ -1,17 +1,23 @@
-// Lists open browser tabs as a read-only popup preview.
+// Displays the current window's tabs and saves them as a collection.
 import { useEffect, useState } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { AuthPanel } from './AuthPanel';
 import './App.css';
 import { getDashboardUrl, getSupabaseClient } from '../lib/supabase';
+import type { SessionTab } from '../../supabase/database.types';
 
 type TabItem = {
   id: number;
+  index: number;
   title: string;
   url?: string;
   favIconUrl?: string;
   active: boolean;
 };
+
+function hasTabUrl(tab: TabItem): tab is TabItem & { url: string } {
+  return typeof tab.url === 'string' && tab.url.length > 0;
+}
 
 function getSiteLabel(url?: string) {
   if (!url) {
@@ -34,6 +40,10 @@ export function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [sessionTitle, setSessionTitle] = useState('Untitled session');
+  const [isSaving, setIsSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [saveNotice, setSaveNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -54,6 +64,8 @@ export function App() {
             if (!nextUser) {
               setTabs([]);
               setIsLoading(false);
+              setSaveError(null);
+              setSaveNotice(null);
             } else {
               setIsLoading(true);
             }
@@ -97,7 +109,8 @@ export function App() {
 
     async function loadTabs() {
       try {
-        const openTabs = await chrome.tabs.query({});
+        setError(null);
+        const openTabs = await chrome.tabs.query({ currentWindow: true });
 
         if (isMounted) {
           setTabs(
@@ -105,6 +118,7 @@ export function App() {
               .filter((tab): tab is chrome.tabs.Tab & { id: number } => tab.id !== undefined)
               .map((tab) => ({
                 id: tab.id,
+                index: tab.index,
                 title: tab.title?.trim() || tab.url || 'Untitled tab',
                 url: tab.url,
                 favIconUrl: tab.favIconUrl,
@@ -145,6 +159,61 @@ export function App() {
       );
     } finally {
       setIsSigningOut(false);
+    }
+  }
+
+  async function handleSaveSession(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaveError(null);
+    setSaveNotice(null);
+
+    if (tabs.length === 0) {
+      setSaveError('Open at least one tab before saving a collection.');
+      return;
+    }
+
+    const tabsWithUrls = tabs.filter(hasTabUrl);
+    if (tabsWithUrls.length !== tabs.length) {
+      setSaveError(
+        'At least one tab has no accessible address. Close that tab before saving so no URL is lost.',
+      );
+      return;
+    }
+
+    const title = sessionTitle.trim() || 'Untitled session';
+    const sessionTabs: SessionTab[] = tabsWithUrls
+      .slice()
+      .sort((first, second) => first.index - second.index)
+      .map((tab) => ({
+        title: tab.title,
+        url: tab.url,
+        faviconUrl: tab.favIconUrl ?? null,
+        index: tab.index,
+      }));
+
+    setIsSaving(true);
+    try {
+      const { data, error: insertError } = await getSupabaseClient()
+        .from('sessions')
+        .insert({ title, tabs: sessionTabs })
+        .select('created_at')
+        .single();
+
+      if (insertError) {
+        throw insertError;
+      }
+
+      const createdAt = new Intl.DateTimeFormat(undefined, {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(data.created_at));
+      setSaveNotice(`Saved "${title}" on ${createdAt}.`);
+    } catch (cause) {
+      setSaveError(
+        cause instanceof Error ? cause.message : 'Could not save this collection.',
+      );
+    } finally {
+      setIsSaving(false);
     }
   }
 
@@ -193,6 +262,46 @@ export function App() {
           {!isLoading && !error && <span>{tabs.length} total</span>}
         </div>
 
+        <form className="save-form" onSubmit={handleSaveSession}>
+          <label className="session-title-field">
+            <span>Collection name</span>
+            <input
+              aria-label="Collection name"
+              maxLength={120}
+              onChange={(event) => setSessionTitle(event.currentTarget.value)}
+              value={sessionTitle}
+            />
+          </label>
+          <button
+            className="save-session-button"
+            type="submit"
+            disabled={
+              isLoading ||
+              isSaving ||
+              Boolean(error) ||
+              tabs.length === 0 ||
+              tabs.some((tab) => !hasTabUrl(tab))
+            }
+          >
+            {isSaving ? 'Saving…' : 'Save collection'}
+          </button>
+        </form>
+
+        {tabs.some((tab) => !hasTabUrl(tab)) && !isLoading && !error && (
+          <p className="save-feedback save-error" role="alert">
+            A tab has no accessible address. Close it before saving this collection.
+          </p>
+        )}
+        {saveError && (
+          <p className="save-feedback save-error" role="alert">
+            {saveError}
+          </p>
+        )}
+        {saveNotice && (
+          <p className="save-feedback save-notice" role="status">
+            {saveNotice}
+          </p>
+        )}
         {isLoading && <p className="status-message">Loading open tabs…</p>}
         {authError && <p className="status-message error-message">{authError}</p>}
         {error && <p className="status-message error-message">{error}</p>}
@@ -230,7 +339,7 @@ export function App() {
       <footer className="popup-footer">
         <span className="footer-status">
           <span className="status-dot" aria-hidden="true" />
-          Read-only preview · Nothing is saved
+          Save tab collections to your dashboard
         </span>
         <a className="footer-dashboard-link" href={getDashboardUrl()} target="_blank" rel="noreferrer">
           Dashboard

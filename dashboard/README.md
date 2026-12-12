@@ -1,8 +1,13 @@
 # TabVault Dashboard
 
 The dashboard is a Next.js app for signing in and managing saved tab sessions.
-Currently it provides Supabase email/password sign-up and sign-in plus a
-protected dashboard shell; saved-session CRUD is not implemented yet.
+It provides Supabase email/password sign-up and sign-in, a protected dashboard,
+and a list of the signed-in user's saved collections.
+
+Before using saved sessions, apply
+`supabase/migrations/20261212165000_create_sessions.sql` to the Supabase
+project using the SQL Editor. The migration enables Row Level Security and
+limits access to the authenticated owner.
 
 ## Local setup
 

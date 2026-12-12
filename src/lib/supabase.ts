@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { Database } from '../../supabase/database.types';
 
-let supabaseClient: SupabaseClient | null = null;
+let supabaseClient: SupabaseClient<Database> | null = null;
 
 export function getSupabaseClient() {
   if (supabaseClient) {
@@ -16,7 +17,7 @@ export function getSupabaseClient() {
     );
   }
 
-  supabaseClient = createClient(supabaseUrl, supabasePublishableKey);
+  supabaseClient = createClient<Database>(supabaseUrl, supabasePublishableKey);
   return supabaseClient;
 }
 

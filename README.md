@@ -7,11 +7,19 @@ project and account credentials.
 ## Current status
 
 - The extension popup displays open tabs and supports email/password
-  authentication.
-- The dashboard provides email/password authentication and a protected shell.
-- Saved-session persistence and dashboard CRUD are being built.
+  authentication, and can save the current window as a named collection.
+- The dashboard provides email/password authentication and lists saved
+  collections with tab titles, exact addresses, favicons, order, and save time.
+- Each collection is stored as one row with an ordered JSON tab list.
 - Sign in separately in each app; authentication sessions are not shared
   automatically.
+
+## Supabase setup
+
+Apply `supabase/migrations/20261212165000_create_sessions.sql` to your Supabase
+project using the SQL Editor before saving collections. The migration creates
+the sessions table and restricts access to the signed-in owner with Row Level
+Security.
 
 ## Run the dashboard
 

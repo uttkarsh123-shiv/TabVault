@@ -2,7 +2,7 @@ TabVault/
 ├── dashboard/
 │   ├── app/
 │   │   ├── dashboard/
-│   │   │   └── page.tsx                 # Auth-protected dashboard shell
+│   │   │   └── page.tsx                 # Auth-protected saved-session dashboard
 │   │   ├── icon.svg                     # TabVault dashboard favicon
 │   │   ├── globals.css                  # Dashboard and authentication styles
 │   │   ├── layout.tsx                   # Root layout and page metadata
@@ -22,10 +22,13 @@ TabVault/
 │   │   └── supabase.ts            # Supabase client and dashboard URL configuration
 │   └── popup/
 │       ├── App.css                # Popup layout and visual styling
-│       ├── App.tsx                # Authenticated popup and open-tab list
+│       ├── App.tsx                # Authenticated popup and current-window save action
 │       ├── AuthPanel.tsx          # Supabase email/password sign-in and sign-up
 │       └── main.tsx               # React popup bootstrap
 ├── supabase/
+│   ├── migrations/
+│   │   └── 20261212165000_create_sessions.sql # Owner-scoped saved-session table
+│   ├── database.types.ts          # Shared saved-session and tab types
 │   └── functions/
 │       └── summarize/
 │           └── index.ts           # Placeholder for a future Edge Function

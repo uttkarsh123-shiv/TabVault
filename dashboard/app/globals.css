@@ -323,6 +323,128 @@ button {
   font-size: 15px;
 }
 
+.session-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.saved-session {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.saved-session-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #fbfcfe;
+}
+
+.saved-session-heading {
+  min-width: 0;
+}
+
+.saved-session-heading h3 {
+  overflow: hidden;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+}
+
+.saved-session-heading time {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.saved-session-count {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #e8f0fe;
+  color: #1967d2;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.saved-tab-list {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-tab {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 15px;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.saved-tab:last-child {
+  border-bottom: 0;
+}
+
+.saved-favicon {
+  position: relative;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: #f8f9fa;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.saved-favicon img {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.saved-tab-details {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.saved-tab-title,
+.saved-tab-url {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-tab-title {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.saved-tab-url {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+a.saved-tab-url:hover {
+  color: var(--blue);
+}
+
 .empty-state {
   display: grid;
   min-height: 170px;
