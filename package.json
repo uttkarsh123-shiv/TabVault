@@ -1,0 +1,12 @@
+{
+  "name": "tabvault",
+  "version": "1.0.0",
+  "description": "A system that lets users capture their tabs state on a specific date with time.",
+  "license": "ISC",
+  "author": "Uttkarsh Singh",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

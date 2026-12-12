@@ -1,0 +1,22 @@
+TabVault/
+├── popup/
+│   └── index.html                 # Browser-action popup HTML entry point
+├── src/
+│   ├── background/
+│   │   └── service-worker.ts      # Placeholder for future extension background tasks
+│   ├── lib/
+│   │   └── supabase.ts            # Placeholder for the future Supabase client
+│   └── popup/
+│       ├── App.tsx                # Placeholder root React component
+│       └── main.tsx               # React popup bootstrap
+├── supabase/
+│   └── functions/
+│       └── summarize/
+│           └── index.ts           # Placeholder for a future Edge Function
+├── .env.example                   # Names of future Supabase environment variables
+├── .gitignore                     # Files and local outputs excluded from Git
+├── manifest.json                  # Chrome Manifest V3 extension metadata
+├── package.json                   # Project scripts and dependencies
+├── README.md                      # Setup notes and file overview
+├── tsconfig.json                  # TypeScript compiler settings
+└── vite.config.ts                 # Vite, React, and extension build configuration
