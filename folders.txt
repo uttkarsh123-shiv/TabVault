@@ -19,9 +19,11 @@ TabVault/
 │   ├── background/
 │   │   └── service-worker.ts      # Placeholder for future extension background tasks
 │   ├── lib/
-│   │   └── supabase.ts            # Placeholder for the future Supabase client
+│   │   └── supabase.ts            # Supabase client and dashboard URL configuration
 │   └── popup/
-│       ├── App.tsx                # Placeholder root React component
+│       ├── App.css                # Popup layout and visual styling
+│       ├── App.tsx                # Authenticated popup and open-tab list
+│       ├── AuthPanel.tsx          # Supabase email/password sign-in and sign-up
 │       └── main.tsx               # React popup bootstrap
 ├── supabase/
 │   └── functions/
