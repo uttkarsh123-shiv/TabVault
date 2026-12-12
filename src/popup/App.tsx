@@ -95,7 +95,7 @@ export function App() {
         {!isLoading && !error && tabs.length > 0 && (
           <ul className="tab-list">
             {tabs.map((tab) => (
-              <li className="tab-row" key={tab.id}>
+              <li className={`tab-row${tab.active ? ' is-active' : ''}`} key={tab.id}>
                 <span className="favicon" aria-hidden="true">
                   <span className="favicon-fallback">{tab.title.charAt(0).toUpperCase()}</span>
                   {tab.favIconUrl && (

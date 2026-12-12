@@ -2,10 +2,11 @@
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
-  color: #e8edf7;
-  background: #10131b;
+  color: #202124;
+  background: #f8fafd;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  color-scheme: light;
 }
 
 * {
@@ -15,9 +16,7 @@
 body {
   min-width: 340px;
   margin: 0;
-  background:
-    radial-gradient(ellipse at 12% 0%, rgb(91 96 190 / 16%), transparent 48%),
-    #10131b;
+  background: #f8fafd;
 }
 
 .popup {
@@ -29,11 +28,30 @@ body {
 }
 
 .popup-header {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 20px 20px 17px;
-  border-bottom: 1px solid #252a36;
+  padding: 20px 18px 17px;
+  border-bottom: 1px solid #e8eaed;
+  background: #fff;
+}
+
+.popup-header::before {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 48px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(
+    90deg,
+    #4285f4 0 25%,
+    #ea4335 25% 50%,
+    #fbbc04 50% 75%,
+    #34a853 75% 100%
+  );
+  content: "";
 }
 
 .brand-mark {
@@ -42,14 +60,13 @@ body {
   height: 38px;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(153 163 255 / 28%);
-  border-radius: 12px;
-  background: linear-gradient(145deg, #777ef2, #4c54b9);
-  color: #fff;
+  border: 1px solid #d2e3fc;
+  border-radius: 11px;
+  background: #e8f0fe;
+  color: #1a73e8;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: -0.5px;
-  box-shadow: 0 5px 16px rgb(75 83 195 / 28%);
 }
 
 .brand-copy {
@@ -59,7 +76,7 @@ body {
 
 .brand-copy h1 {
   margin: 0;
-  color: #f5f6fb;
+  color: #202124;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.2px;
@@ -67,7 +84,7 @@ body {
 
 .brand-copy p {
   margin: 3px 0 0;
-  color: #858da0;
+  color: #5f6368;
   font-size: 12px;
 }
 
@@ -77,10 +94,10 @@ body {
   height: 26px;
   padding: 0 7px;
   place-items: center;
-  border: 1px solid #303646;
+  border: 1px solid #d2e3fc;
   border-radius: 8px;
-  background: #1b202b;
-  color: #c4caff;
+  background: #f1f6fe;
+  color: #1967d2;
   font-size: 12px;
   font-weight: 700;
 }
@@ -88,7 +105,7 @@ body {
 .tab-section {
   min-height: 150px;
   overflow-y: auto;
-  padding: 17px 12px 12px;
+  padding: 15px 12px 12px;
 }
 
 .section-heading {
@@ -100,20 +117,20 @@ body {
 
 .section-heading h2 {
   margin: 0;
-  color: #858da0;
+  color: #5f6368;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.1px;
+  letter-spacing: 0.8px;
 }
 
 .section-heading span {
-  color: #6f788c;
+  color: #80868b;
   font-size: 11px;
 }
 
 .tab-list {
   display: grid;
-  gap: 3px;
+  gap: 5px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -121,20 +138,26 @@ body {
 
 .tab-row {
   display: flex;
-  min-height: 58px;
+  min-height: 60px;
   align-items: center;
   gap: 11px;
-  padding: 9px 8px;
-  border: 1px solid transparent;
-  border-radius: 10px;
+  padding: 9px 10px;
+  border: 1px solid #e8eaed;
+  border-radius: 11px;
+  background: #fff;
   transition:
     background 120ms ease,
     border-color 120ms ease;
 }
 
 .tab-row:hover {
-  border-color: #2a3040;
-  background: #1a1f2a;
+  border-color: #d2e3fc;
+  background: #f8faff;
+}
+
+.tab-row.is-active {
+  border-color: #d2e3fc;
+  background: #f4f8ff;
 }
 
 .favicon {
@@ -145,10 +168,10 @@ body {
   flex: 0 0 auto;
   overflow: hidden;
   place-items: center;
-  border: 1px solid #303646;
+  border: 1px solid #e8eaed;
   border-radius: 8px;
-  background: #222837;
-  color: #aab2ff;
+  background: #f8f9fa;
+  color: #1a73e8;
   font-size: 12px;
   font-weight: 700;
 }
@@ -175,13 +198,13 @@ body {
 }
 
 .tab-title {
-  color: #e1e5ef;
+  color: #202124;
   font-size: 12px;
   font-weight: 550;
 }
 
 .tab-site {
-  color: #788196;
+  color: #5f6368;
   font-size: 11px;
 }
 
@@ -189,8 +212,8 @@ body {
   flex: 0 0 auto;
   padding: 4px 6px;
   border-radius: 5px;
-  background: rgb(102 112 231 / 14%);
-  color: #aeb5ff;
+  background: #e6f4ea;
+  color: #137333;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.6px;
@@ -198,13 +221,13 @@ body {
 
 .status-message {
   margin: 25px 8px;
-  color: #9aa2b4;
+  color: #5f6368;
   font-size: 12px;
   text-align: center;
 }
 
 .error-message {
-  color: #ff9a9a;
+  color: #b3261e;
 }
 
 .popup-footer {
@@ -213,8 +236,9 @@ body {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border-top: 1px solid #252a36;
-  color: #737c8f;
+  border-top: 1px solid #e8eaed;
+  background: #fff;
+  color: #5f6368;
   font-size: 10px;
 }
 
@@ -222,6 +246,5 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #7d86f5;
-  box-shadow: 0 0 8px rgb(125 134 245 / 65%);
+  background: #34a853;
 }
