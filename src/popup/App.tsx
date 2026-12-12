@@ -1,6 +1,9 @@
 // Lists open browser tabs as a read-only popup preview.
 import { useEffect, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
+import { AuthPanel } from './AuthPanel';
 import './App.css';
+import { getDashboardUrl, getSupabaseClient } from '../lib/supabase';
 
 type TabItem = {
   id: number;
@@ -24,11 +27,72 @@ function getSiteLabel(url?: string) {
 }
 
 export function App() {
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [tabs, setTabs] = useState<TabItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   useEffect(() => {
+    let isMounted = true;
+    let unsubscribe = () => {};
+
+    async function initializeAuth() {
+      try {
+        const supabase = getSupabaseClient();
+        const {
+          data: { subscription },
+        } = supabase.auth.onAuthStateChange((_event, session) => {
+          if (isMounted) {
+            const nextUser = session?.user ?? null;
+            setUser(nextUser);
+            setAuthError(null);
+            setIsAuthLoading(false);
+
+            if (!nextUser) {
+              setTabs([]);
+              setIsLoading(false);
+            } else {
+              setIsLoading(true);
+            }
+          }
+        });
+        unsubscribe = () => subscription.unsubscribe();
+
+        const { data, error: sessionError } = await supabase.auth.getSession();
+
+        if (sessionError) {
+          throw sessionError;
+        }
+
+        if (isMounted) {
+          setUser(data.session?.user ?? null);
+          setIsAuthLoading(false);
+        }
+      } catch (cause) {
+        if (isMounted) {
+          setAuthError(
+            cause instanceof Error ? cause.message : 'Could not initialize authentication.',
+          );
+          setIsAuthLoading(false);
+        }
+      }
+    }
+
+    void initializeAuth();
+    return () => {
+      isMounted = false;
+      unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!user) {
+      return;
+    }
+
     let isMounted = true;
 
     async function loadTabs() {
@@ -63,7 +127,40 @@ export function App() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [user]);
+
+  async function handleSignOut() {
+    setAuthError(null);
+    setIsSigningOut(true);
+
+    try {
+      const { error: signOutError } = await getSupabaseClient().auth.signOut();
+
+      if (signOutError) {
+        throw signOutError;
+      }
+    } catch (cause) {
+      setAuthError(
+        cause instanceof Error ? cause.message : 'Could not sign out of TabVault.',
+      );
+    } finally {
+      setIsSigningOut(false);
+    }
+  }
+
+  if (isAuthLoading) {
+    return (
+      <main className="popup">
+        <p className="status-message" role="status">
+          Checking your account…
+        </p>
+      </main>
+    );
+  }
+
+  if (!user) {
+    return <AuthPanel initialError={authError} />;
+  }
 
   return (
     <main className="popup">
@@ -73,11 +170,21 @@ export function App() {
         </div>
         <div className="brand-copy">
           <h1>TabVault</h1>
-          <p>Your open tabs</p>
+          <p className="signed-in-email">{user.email ?? 'Signed in'}</p>
         </div>
-        <span className="tab-count" aria-label={`${tabs.length} open tabs`}>
-          {isLoading ? '…' : tabs.length}
-        </span>
+        <div className="header-actions">
+          <span className="tab-count" aria-label={`${tabs.length} open tabs`}>
+            {isLoading ? '…' : tabs.length}
+          </span>
+          <button
+            className="sign-out-button"
+            type="button"
+            onClick={handleSignOut}
+            disabled={isSigningOut}
+          >
+            {isSigningOut ? '…' : 'Sign out'}
+          </button>
+        </div>
       </header>
 
       <section className="tab-section" aria-label="Currently open tabs">
@@ -87,6 +194,7 @@ export function App() {
         </div>
 
         {isLoading && <p className="status-message">Loading open tabs…</p>}
+        {authError && <p className="status-message error-message">{authError}</p>}
         {error && <p className="status-message error-message">{error}</p>}
         {!isLoading && !error && tabs.length === 0 && (
           <p className="status-message">No open tabs found.</p>
@@ -120,8 +228,13 @@ export function App() {
       </section>
 
       <footer className="popup-footer">
-        <span className="status-dot" aria-hidden="true" />
-        Read-only preview · Nothing is saved
+        <span className="footer-status">
+          <span className="status-dot" aria-hidden="true" />
+          Read-only preview · Nothing is saved
+        </span>
+        <a className="footer-dashboard-link" href={getDashboardUrl()} target="_blank" rel="noreferrer">
+          Dashboard
+        </a>
       </footer>
     </main>
   );

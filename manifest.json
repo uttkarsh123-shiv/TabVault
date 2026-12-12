@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "description": "View currently open tabs in a compact popup.",
   "permissions": ["tabs"],
+  "host_permissions": ["https://*.supabase.co/*"],
   "action": {
     "default_popup": "popup/index.html"
   },
