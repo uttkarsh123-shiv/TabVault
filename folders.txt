@@ -7,7 +7,8 @@ TabVault/
 │   ├── lib/
 │   │   └── supabase.ts            # Placeholder for the future Supabase client
 │   └── popup/
-│       ├── App.tsx                # Placeholder root React component
+│       ├── App.css                # Popup layout and visual styling
+│       ├── App.tsx                # Displays currently open tabs
 │       └── main.tsx               # React popup bootstrap
 ├── supabase/
 │   └── functions/
