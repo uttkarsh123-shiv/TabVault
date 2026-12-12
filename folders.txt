@@ -1,15 +1,34 @@
 TabVault/
+├── dashboard/
+│   ├── app/
+│   │   ├── dashboard/
+│   │   │   └── page.tsx                 # Auth-protected saved-session dashboard
+│   │   ├── icon.svg                     # TabVault dashboard favicon
+│   │   ├── globals.css                  # Dashboard and authentication styles
+│   │   ├── layout.tsx                   # Root layout and page metadata
+│   │   └── page.tsx                     # Supabase email/password sign-in and sign-up
+│   ├── lib/
+│   │   └── supabase/
+│   │       └── client.ts                # Browser Supabase client configuration
+│   ├── .env.example                     # Public Supabase dashboard configuration
+│   ├── package.json                     # Dashboard dependencies and scripts
+│   └── README.md                        # Dashboard setup and deployment
 ├── popup/
 │   └── index.html                 # Browser-action popup HTML entry point
 ├── src/
 │   ├── background/
 │   │   └── service-worker.ts      # Placeholder for future extension background tasks
 │   ├── lib/
-│   │   └── supabase.ts            # Placeholder for the future Supabase client
+│   │   └── supabase.ts            # Supabase client and dashboard URL configuration
 │   └── popup/
-│       ├── App.tsx                # Placeholder root React component
+│       ├── App.css                # Popup layout and visual styling
+│       ├── App.tsx                # Authenticated popup and current-window save action
+│       ├── AuthPanel.tsx          # Supabase email/password sign-in and sign-up
 │       └── main.tsx               # React popup bootstrap
 ├── supabase/
+│   ├── migrations/
+│   │   └── 20261212165000_create_sessions.sql # Owner-scoped saved-session table
+│   ├── database.types.ts          # Shared saved-session and tab types
 │   └── functions/
 │       └── summarize/
 │           └── index.ts           # Placeholder for a future Edge Function
